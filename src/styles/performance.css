@@ -1,0 +1,73 @@
+/* Performance optimizations for smooth UI interactions */
+
+/* Enable GPU acceleration for dropdown animations */
+[data-radix-popper-content-wrapper] {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Optimize dropdown menu animations */
+[data-state="open"][data-radix-dropdown-menu-content] {
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-state="closed"][data-radix-dropdown-menu-content] {
+  animation-duration: 100ms;
+  animation-timing-function: ease-in;
+}
+
+/* Optimize table row hover effects */
+.users-table tbody tr {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Improve scrolling performance */
+.users-table-container {
+  transform: translateZ(0);
+  -webkit-overflow-scrolling: touch;
+  contain: layout;
+}
+
+/* Optimize hover states */
+.hover-optimized {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition-property: background-color, border-color, color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optimize checkbox and form controls */
+input[type="checkbox"] {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Optimize button interactions */
+button {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Contain layout changes to improve performance */
+.performance-container {
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+/* Optimize large lists with containment */
+.virtual-list-container {
+  contain: strict;
+  transform: translateZ(0);
+}
